@@ -20,11 +20,11 @@ using Research.Interface.Values;
 using SDModKit.Game;
 using SDModKit.UI;
 
-[assembly: AssemblyVersion("4.1.1.0")]
-[assembly: AssemblyFileVersion("4.1.1.0")]
-[assembly: AssemblyTitle("Rich Mining")]
+[assembly: AssemblyVersion("4.1.2.0")]
+[assembly: AssemblyFileVersion("4.1.2.0")]
+[assembly: AssemblyTitle("Prospector Plus")]
 [assembly: AssemblyCompany("Reaper954")]
-[assembly: MelonInfo(typeof(RichMining), "Rich Mining", "4.1.1", "Reaper954")]
+[assembly: MelonInfo(typeof(ProspectorPlus), "Prospector Plus", "4.1.2", "Reaper954")]
 
 internal static class MiningTree
 {
@@ -112,9 +112,9 @@ internal static class MiningTree
     }
 }
 
-public sealed class RichMining : MelonMod
+public sealed class ProspectorPlus : MelonMod
 {
-    internal static RichMining Instance;
+    internal static ProspectorPlus Instance;
     internal const ushort StationId=4819;
     internal const string Asset="RichMiningStation";
     MelonPreferences_Category prefs;
@@ -122,7 +122,7 @@ public sealed class RichMining : MelonMod
     static readonly FieldInfo readerField=AccessTools.Field(typeof(TrackedPlayerServer),"_networkInventoryReader");
     PlayersServerTracker tracker;
     PartInteraction station;
-    const string Owner="richmining.station";
+    const string Owner="prospectorplus.station";
     bool inWorld,open;
     int hover=-1,iron=-1,glass=-1;
     float refresh;
@@ -181,7 +181,7 @@ public sealed class RichMining : MelonMod
     static Mesh model;
     static Material surface;
     static Mesh ReadModel(){
-        using(var stream=typeof(RichMining).Assembly.GetManifestResourceStream("mesh.bin"))
+        using(var stream=typeof(ProspectorPlus).Assembly.GetManifestResourceStream("mesh.bin"))
         using(var reader=new System.IO.BinaryReader(stream)){
             int n=reader.ReadInt32(),m=reader.ReadInt32();
             var v=new Vector3[n];var normals=new Vector3[n];var uv=new Vector2[n];var indices=new int[m];
@@ -192,7 +192,7 @@ public sealed class RichMining : MelonMod
                 indices[j]=reader.ReadInt32();indices[j+2]=reader.ReadInt32();indices[j+1]=reader.ReadInt32();
             }
             var mesh=new Mesh();
-            mesh.name="Rich Mining console";mesh.hideFlags=HideFlags.HideAndDontSave;
+            mesh.name="Prospector Plus console";mesh.hideFlags=HideFlags.HideAndDontSave;
             mesh.vertices=v;mesh.normals=normals;mesh.uv=uv;mesh.triangles=indices;
             mesh.RecalculateBounds();mesh.RecalculateTangents();return mesh;
         }
@@ -224,7 +224,7 @@ public sealed class RichMining : MelonMod
             if(shader==null && fallback==null)throw new Exception("Missing station material");
             var mat=shader!=null?new Material(shader):new Material(fallback);
             var tex=Texture("console.jpg");
-            mat.name="Rich Mining enamel";mat.hideFlags=HideFlags.HideAndDontSave;
+            mat.name="Prospector Plus enamel";mat.hideFlags=HideFlags.HideAndDontSave;
             mat.mainTexture=tex;
             if(mat.HasProperty("_BaseMap"))mat.SetTexture("_BaseMap",tex);
             if(mat.HasProperty("_BaseColor"))mat.SetColor("_BaseColor",Color.white);
@@ -265,7 +265,7 @@ public sealed class RichMining : MelonMod
     static readonly Color line=new Color32(54,75,95,255);
     static Texture2D atlas;
     static byte[] ReadAsset(string name){
-        using(var stream=typeof(RichMining).Assembly.GetManifestResourceStream(name))
+        using(var stream=typeof(ProspectorPlus).Assembly.GetManifestResourceStream(name))
         using(var reader=new System.IO.BinaryReader(stream))return reader.ReadBytes((int)stream.Length);
     }
     static Texture2D Texture(string name){
@@ -413,7 +413,7 @@ public sealed class RichMining : MelonMod
 
         try{
             Fill(new Rect(0,0,720,542),ink);
-            Print(new Rect(26,15,500,40),"Mining Upgrade Station",26,text);
+            Print(new Rect(26,15,535,40),"Prospector Plus  /  Mining Upgrade Station",23,text);
             if(Button(new Rect(577,19,116,33),"Close   Esc",panel,text)){Close();return;}
             for(int i=0;i<4;i++)BranchCard(i);
             int b=selected,level=MiningTree.unlocked[b],last=MiningTree.max[b];
@@ -452,7 +452,7 @@ internal static class StationVisualCheck
         yield return AccessTools.Method(typeof(Ships.Visuals.ShipPartInstancer),"InstantiatePartPreview");
     }
     static void Postfix(PartSettings __0,GameObject __result,MethodBase __originalMethod){
-        if(__0==null || __0.id!=RichMining.StationId || __result==null)return;
+        if(__0==null || __0.id!=ProspectorPlus.StationId || __result==null)return;
         var child=__result.transform.Find("Ore analysis console");
         var mesh=child==null?null:child.GetComponent<MeshFilter>();
         var renderer=child==null?null:child.GetComponent<MeshRenderer>();
@@ -484,7 +484,7 @@ internal static class StationInteraction
 {
     static bool Prefix(PartInteraction __instance,Players.Interface.Model.InteractionType __0,ref bool __result){
         if((int)__0!=0 || __instance.GetComponent<MiningStationMarker>()==null)return true;
-        RichMining.Instance.Open(__instance); __result=true;return false;
+        ProspectorPlus.Instance.Open(__instance); __result=true;return false;
     }
 }
 
@@ -533,7 +533,7 @@ internal static class StackPatch
     }
 }
 [HarmonyPatch(typeof(MinablePlanetObject),"GetItemDrop")]
-internal static class RichMiningPatch
+internal static class ProspectorPlusPatch
 {
     static void Postfix(ref ItemDrop __result)
     {

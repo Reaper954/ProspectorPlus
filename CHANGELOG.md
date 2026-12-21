@@ -1,15 +1,11 @@
-# Rich Mining v4.1.1
+# Prospector Plus v4.1.2
 
-Build the Mining Upgrade Station from Parts, then use Interact to upgrade your handheld laser and material stacks. Your existing Rich Mining progress carries over.
+Rich Mining is now **Prospector Plus**. The new name appears in MelonLoader and the station menu. Upgrade prices, limits and gameplay are unchanged.
 
-## Changes
+## Upgrade from Rich Mining
 
-- Fixed an invisible station by attaching the console to the visual object used for both construction previews and placed parts. Existing stations use the same part ID.
-- Added a fallback to the research table appearance if the custom model cannot load.
-- Added log messages for the preview and placed model so rendering problems are easier to diagnose.
+Close the game and move **RichMining.dll** out of the Mods folder. Install **ProspectorPlus.dll** in Mods or extract **ProspectorPlus.zip** into the game directory. Use one installation method. Loading both versions can cause duplicate mining rewards and station conflicts.
 
-## Installation
+Keep your preferences and saves. Existing Mining Upgrade Stations and purchased tiers use the same identifiers as before.
 
-Requires MelonLoader and SDModKit. Close the game and install **RichMining.dll** in **Mods**, or extract **RichMining.zip** into the game directory. Avoid installing both copies. Back up saves first. Do not combine with Upgrade Table.
-
-Designed for solo play and local hosts. Progress is shared across worlds. Multiplayer has not been verified.
+Requires MelonLoader and SDModKit. Designed for solo players and local hosts. Multiplayer is unverified.

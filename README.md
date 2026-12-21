@@ -1,16 +1,20 @@
-# Rich Mining
+# Prospector Plus
 
-**StellarDrive Demo · v4.1.1 · Reaper954**
+**StellarDrive Demo · v4.1.2 · Reaper954**
 
 Build a Mining Upgrade Station and spend iron and glass to improve your handheld laser and carry more ore. Each branch has its own progression. A first upgrade costs 5 iron, so you can start with the materials from a few rocks.
 
 ![Preview render of the Mining Upgrade Station](assets/StationPreview.png)
 
+## Upgrading from Rich Mining
+
+Close the game and move **RichMining.dll** out of the Mods folder before installing **ProspectorPlus.dll**. Keep your existing preferences. Your placed stations and upgrade levels carry over. Never load both DLLs together.
+
 ## Install on Windows
 
 1. Back up your world and close the game. The development setup uses StellarDrive Demo 0.8.3, [MelonLoader](https://github.com/LavaGang/MelonLoader/releases) 0.7.3 (Mono) and [SDModKit](https://jollyname.dev/mods/01a21e22-f7f2-76cc-b603-ddc6ad644f28) 1.3.3. Install both dependencies first.
-2. Get **RichMining.dll** from [Releases](https://github.com/Reaper954/RichMining/releases). Put it in the game's `Mods` folder beside `SDModKit.dll`. Alternatively, extract **RichMining.zip** into the game directory. Use one method and keep only one copy of the mod.
-3. Launch the game. Look for **Rich Mining v4.1.1** in `MelonLoader/Latest.log`. If upgrading from a previous build, replace the old DLL while the game is closed.
+2. Get **ProspectorPlus.dll** from [Releases](https://github.com/Reaper954/ProspectorPlus/releases). Put it in the game's `Mods` folder beside `SDModKit.dll`. Alternatively, extract **ProspectorPlus.zip** into the game directory. Use one method and keep only one copy of the mod.
+3. Launch the game. Look for **Prospector Plus v4.1.2** in `MelonLoader/Latest.log`. If upgrading from a previous build, replace the old DLL while the game is closed.
 
 Avoid running Krunk's Upgrade Table alongside this mod. Both change mining rewards and laser behavior.
 
@@ -37,7 +41,7 @@ Use ↑ and ↓ to change branches, ← and → to change the active tier, and E
 
 Progress is shared across worlds on this installation through the `RichMiningTree` section of `UserData/MelonPreferences.cfg`. Purchases require solo play or the local host. Multiplayer synchronization and dedicated servers are unverified. The station uses part ID 4819.
 
-Before uninstalling, back up your saves and preferences, remove placed stations and split large stacks back to the game's normal limits. Save, quit, then remove `Mods/RichMining.dll`. Keep the backup until you've verified the world loads.
+Before uninstalling, back up your saves and preferences, remove placed stations and split large stacks back to the game's normal limits. Save, quit, then remove `Mods/ProspectorPlus.dll`. Keep the backup until you've verified the world loads.
 
 If the station is missing, check the log for SDModKit loading, the station registration and any conflicting part IDs. When reporting a bug, include the game and mod versions, steps to reproduce and only the relevant log lines. Remove personal details first.
 
@@ -49,10 +53,10 @@ Use Windows PowerShell or PowerShell 7 with the 64-bit .NET Framework 4 compiler
 .\Build.ps1 -Test
 ```
 
-For another Steam library, use `.\Build.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\StellarDrive Demo' -Test`. The script extracts the mesh and base color from the bundled GLB, embeds them and the icon atlas, then compiles `build/RichMining.dll`. Tests simulate inventory transactions, including insufficient materials and incorrect charges. Local test dependencies stay under `build/tests`. Distribute only the mod DLL.
+For another Steam library, use `.\Build.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\StellarDrive Demo' -Test`. The script extracts the mesh and base color from the bundled GLB, embeds them and the icon atlas, then compiles `build/ProspectorPlus.dll`. Tests simulate inventory transactions, including insufficient materials and incorrect charges. Local test dependencies stay under `build/tests`. Distribute only the mod DLL.
 
 ## Credits and license
 
-Rich Mining by Reaper954. Inspired by Krunk's Upgrade Table. Built with AI assistance and ForgeGUI-generated station and icon artwork. The repository includes the original GLB and icon sheet for rebuilding. The station preview is a render. No game binaries, third-party mod DLLs or saves are included.
+Prospector Plus by Reaper954. Inspired by Krunk's Upgrade Table. Built with AI assistance and ForgeGUI-generated station and icon artwork. The repository includes the original GLB and icon sheet for rebuilding. The station preview is a render. No game binaries, third-party mod DLLs or saves are included.
 
 Licensed under [GNU GPL version 3 only](LICENSE). This independent community mod is provided without warranty. StellarDrive and the separately installed dependencies belong to their respective creators.

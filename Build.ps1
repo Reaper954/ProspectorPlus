@@ -47,17 +47,17 @@ try {
     try { $jpg.Write($raw, [int]($start+$v.byteOffset), [int]$v.byteLength) } finally { $jpg.Dispose() }
     $options = @('/nologo','/noconfig','/nostdlib') + @($libs | ForEach-Object { "/reference:$_" })
     $options += @('/resource:assets\UpgradeIcons.png,icons.png','/resource:build\mesh.bin,mesh.bin','/resource:build\console.jpg,console.jpg')
-    & $compiler @options /target:library /out:build\RichMining.dll RichMining.cs
+    & $compiler @options /target:library /out:build\ProspectorPlus.dll ProspectorPlus.cs
     if ($LASTEXITCODE) { throw 'Mod compilation failed' }
     if ($Test) {
         $testDir = Join-Path $build 'tests'
         New-Item -ItemType Directory -Force -Path $testDir | Out-Null
         Copy-Item -LiteralPath "$loader\MelonLoader.dll","$managed\Items.Model.dll" -Destination $testDir
-        & $compiler @options /target:exe /out:build\tests\Checks.exe RichMining.cs tests\Checks.cs
+        & $compiler @options /target:exe /out:build\tests\Checks.exe ProspectorPlus.cs tests\Checks.cs
         if ($LASTEXITCODE) { throw 'Test compilation failed' }
         & "$testDir\Checks.exe"
         if ($LASTEXITCODE) { throw 'Checks failed' }
     }
-    Get-FileHash -LiteralPath "$build\RichMining.dll" -Algorithm SHA256
+    Get-FileHash -LiteralPath "$build\ProspectorPlus.dll" -Algorithm SHA256
 } finally { Pop-Location }
 
