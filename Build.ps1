@@ -24,13 +24,13 @@ Push-Location $PSScriptRoot
 try {
     $build = Join-Path $PSScriptRoot 'build'
     New-Item -ItemType Directory -Force -Path $build | Out-Null
-    # Extract the fixed station layout from its original GLB. No game assets are copied into the mod.
+    # Extract the fixed station layout from its original GLB. The bundled station model includes the supplied laser mesh.
     $raw = [IO.File]::ReadAllBytes("$PSScriptRoot\assets\MiningStation.glb")
     $len = [BitConverter]::ToInt32($raw,12)
     $gltf = [Text.Encoding]::UTF8.GetString($raw,20,$len) | ConvertFrom-Json
     $start = 28 + $len
-    if (($gltf.accessors.count -ne 4) -or ($gltf.accessors[0].count -ne 5024) -or
-        ($gltf.accessors[3].count -ne 15573) -or ($gltf.images[0].mimeType -ne 'image/jpeg')) {
+    if (($gltf.accessors.count -ne 4) -or ($gltf.accessors[0].count -ne 19191) -or
+        ($gltf.accessors[3].count -ne 22623) -or ($gltf.images[0].mimeType -ne 'image/png')) {
         throw 'Unexpected model layout. Check the bundled station asset.'
     }
     $writer = New-Object IO.BinaryWriter([IO.File]::Create("$build\mesh.bin"))
@@ -43,21 +43,21 @@ try {
         }
     } finally { $writer.Dispose() }
     $v = $gltf.bufferViews[$gltf.images[0].bufferView]
-    $jpg = [IO.File]::Create("$build\console.jpg")
-    try { $jpg.Write($raw, [int]($start+$v.byteOffset), [int]$v.byteLength) } finally { $jpg.Dispose() }
+    $png = [IO.File]::Create("$build\console.png")
+    try { $png.Write($raw, [int]($start+$v.byteOffset), [int]$v.byteLength) } finally { $png.Dispose() }
     $options = @('/nologo','/noconfig','/nostdlib') + @($libs | ForEach-Object { "/reference:$_" })
-    $options += @('/resource:assets\UpgradeIcons.png,icons.png','/resource:build\mesh.bin,mesh.bin','/resource:build\console.jpg,console.jpg')
-    & $compiler @options /target:library /out:build\ProspectorPlus.dll ProspectorPlus.cs
+    $options += @('/resource:build\mesh.bin,mesh.bin','/resource:build\console.png,console.png')
+    $sources = @(Get-ChildItem -LiteralPath src -Filter *.cs -File | Sort-Object Name | ForEach-Object FullName)
+    & $compiler @options /target:library /out:build\ProspectorPlus.dll @sources
     if ($LASTEXITCODE) { throw 'Mod compilation failed' }
     if ($Test) {
         $testDir = Join-Path $build 'tests'
         New-Item -ItemType Directory -Force -Path $testDir | Out-Null
         Copy-Item -LiteralPath "$loader\MelonLoader.dll","$managed\Items.Model.dll" -Destination $testDir
-        & $compiler @options /target:exe /out:build\tests\Checks.exe ProspectorPlus.cs tests\Checks.cs
+        & $compiler @options /target:exe /out:build\tests\Checks.exe @sources tests\Checks.cs
         if ($LASTEXITCODE) { throw 'Test compilation failed' }
         & "$testDir\Checks.exe"
         if ($LASTEXITCODE) { throw 'Checks failed' }
     }
     Get-FileHash -LiteralPath "$build\ProspectorPlus.dll" -Algorithm SHA256
 } finally { Pop-Location }
-

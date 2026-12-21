@@ -1,8 +1,8 @@
 # Prospector Plus
 
-**StellarDrive Demo · v4.1.2 · Reaper954**
+**StellarDrive Demo · v4.2.5 · Reaper954**
 
-Build a Mining Upgrade Station and spend iron and glass to improve your handheld laser and carry more ore. Each branch has its own progression. A first upgrade costs 5 iron, so you can start with the materials from a few rocks.
+Build a Mining Upgrade Station and spend iron and glass to improve your handheld laser and carry more ore. Each branch has its own progression. With normal pricing enabled, the first tier in each branch costs 5 iron.
 
 ![Preview render of the Mining Upgrade Station](assets/StationPreview.png)
 
@@ -14,7 +14,7 @@ Close the game and move **RichMining.dll** out of the Mods folder before install
 
 1. Back up your world and close the game. The development setup uses StellarDrive Demo 0.8.3, [MelonLoader](https://github.com/LavaGang/MelonLoader/releases) 0.7.3 (Mono) and [SDModKit](https://jollyname.dev/mods/01a21e22-f7f2-76cc-b603-ddc6ad644f28) 1.3.3. Install both dependencies first.
 2. Get **ProspectorPlus.dll** from [Releases](https://github.com/Reaper954/ProspectorPlus/releases). Put it in the game's `Mods` folder beside `SDModKit.dll`. Alternatively, extract **ProspectorPlus.zip** into the game directory. Use one method and keep only one copy of the mod.
-3. Launch the game. Look for **Prospector Plus v4.1.2** in `MelonLoader/Latest.log`. If upgrading from a previous build, replace the old DLL while the game is closed.
+3. Launch the game. Look for **Prospector Plus v4.2.5** in `MelonLoader/Latest.log`. If upgrading from a previous build, replace the old DLL while the game is closed.
 
 Avoid running Krunk's Upgrade Table alongside this mod. Both change mining rewards and laser behavior.
 
@@ -29,13 +29,17 @@ Open **Build → Parts** and look near the Research Table. The station normally 
 | Beam reach | 10 m | 50 m | 5 m |
 | Stack capacity | 20 | 255 | 20 until 240, then 15 |
 
-Select a branch and hover over any tier to see its effect and price. Buy the next tier in order. A padlock marks a tier you haven't unlocked. Switch freely between unlocked speed, yield and reach levels. Stack capacity always uses the highest purchased tier.
+Click a tier to inspect it in the right panel. Buy tiers in order. Grey tiles are locked. Use the Activate button to switch between unlocked speed, yield and reach levels. Stack capacity always uses the highest purchased tier.
 
-Use ↑ and ↓ to change branches, ← and → to change the active tier, and Esc to close. The purchase panel counts your backpack and toolbar together. A receipt shows the combined totals before and after payment.
+Use ↑ and ↓ to change branches, ← and → to change the active tier, and the Close button to leave the station. The purchase panel counts your backpack and toolbar together. A receipt shows the combined totals before and after payment.
 
 - The first five upgrades in each branch cost iron alone. Glass enters the recipe at the sixth purchase.
 - At 1.5× yield, two one-iron drops give three iron in total. Half-units carry forward per material until you leave the world. A single drop caps at 255. Recycling receives no bonus.
 - Stack upgrades affect eligible solid materials in the host's inventory and toolbar. They do not upgrade containers, tools, gases or liquids.
+
+### Free upgrades
+
+As the host, press F2 in a world to make station upgrades free. Press F2 again to restore normal costs. Unlock tiers in order. The game starts in paid mode, and free unlocks save like other upgrades.
 
 ## Saves and compatibility
 
@@ -53,10 +57,10 @@ Use Windows PowerShell or PowerShell 7 with the 64-bit .NET Framework 4 compiler
 .\Build.ps1 -Test
 ```
 
-For another Steam library, use `.\Build.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\StellarDrive Demo' -Test`. The script extracts the mesh and base color from the bundled GLB, embeds them and the icon atlas, then compiles `build/ProspectorPlus.dll`. Tests simulate inventory transactions, including insufficient materials and incorrect charges. Local test dependencies stay under `build/tests`. Distribute only the mod DLL.
+For another Steam library, use `.\Build.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\StellarDrive Demo' -Test`. The script extracts the mesh and base color from the bundled GLB, embeds them, then compiles `build/ProspectorPlus.dll`. Tests simulate inventory transactions, including insufficient materials and incorrect charges. Local test dependencies stay under `build/tests`. Distribute only the mod DLL.
 
 ## Credits and license
 
-Prospector Plus by Reaper954. Inspired by Krunk's Upgrade Table. Built with AI assistance and ForgeGUI-generated station and icon artwork. The repository includes the original GLB and icon sheet for rebuilding. The station preview is a render. No game binaries, third-party mod DLLs or saves are included.
+Prospector Plus by Reaper954. Inspired by Krunk’s Upgrade Table. The station uses the StellarDrive mining laser mesh with custom colors and hazard markings. The bundled station GLB is used for builds. To regenerate it, run node Station.cjs "<path to MiningLaser.glb>" with Node.js 22 or later.
 
-Licensed under [GNU GPL version 3 only](LICENSE). This independent community mod is provided without warranty. StellarDrive and the separately installed dependencies belong to their respective creators.
+The Prospector Plus code is licensed under [GNU GPL version 3 only](LICENSE). The underlying mining laser mesh, StellarDrive and the separately installed dependencies belong to their respective creators. This independent community mod is provided without warranty.

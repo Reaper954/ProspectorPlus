@@ -2,11 +2,10 @@
   "id": "reaper954.prospectorplus",
   "name": "Prospector Plus",
   "author": "Reaper954",
-  "version": "4.1.2",
+  "version": "4.2.5",
   "description": "Build a Mining Upgrade Station and spend iron and glass on laser speed, ore yield, beam reach and larger material stacks. Requires SDModKit. Designed for solo play and hosts.",
   "thumbnail": "assets/StationPreview.png",
   "images": [
-    "assets/StationPreview.png",
-    "assets/UpgradeIcons.png"
+    "assets/StationPreview.png"
   ]
 }

@@ -49,14 +49,24 @@ class Checks3
         total++;
       }
     }
+    for (int branch = 0; branch < MiningTree.start.Length; branch++)
+    {
+        int first = MiningTree.start[branch];
+        MiningTree.unlocked[branch] = MiningTree.active[branch] = first;
+        iron = new int[3];
+        glass = 0;
+        Check(!MiningTree.UnlockFree(branch, first + 2, out msg));
+        Check(MiningTree.UnlockFree(branch, first + 1, out msg));
+        Check(MiningTree.unlocked[branch] == first + 1 && MiningTree.active[branch] == first + 1);
+        Check(!MiningTree.UnlockFree(branch, first + 1, out msg));
+        Check(Count(101) == 0 && Count(102) == 0);
+        Check(!Buy(branch, first + 2));
+        iron[0] = 10;
+        Check(Buy(branch, first + 2) && Count(101) == 0);
+    }
+    Console.WriteLine("PASS free upgrades in all four branches, tier order and return to normal pricing");
     for(int j=1;j<=12;j++) Check(MiningTree.Capacity(j)>MiningTree.Capacity(j-1));Check(MiningTree.Capacity(0)==20 && MiningTree.Capacity(12)==255);
     for(int n=3;n<=20;n++){MiningTree.active[1]=n;for(int q=0;q<256;q++)Check(MiningTree.Yield(101,(byte)q)+MiningTree.Yield(101,(byte)q)==Math.Min(q*n,510));}
     Console.WriteLine("PASS "+total+" paid upgrades, split stacks, under/overcharge refunds, duplicate/locked tiers, yield tests");
  }
 }
-
-
-
-
-
-
