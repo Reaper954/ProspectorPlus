@@ -20,11 +20,11 @@ using Research.Interface.Values;
 using SDModKit.Game;
 using SDModKit.UI;
 
-[assembly:AssemblyVersion("4.2.5.0")]
-[assembly:AssemblyFileVersion("4.2.5.0")]
+[assembly:AssemblyVersion("4.2.10.0")]
+[assembly:AssemblyFileVersion("4.2.10.0")]
 [assembly:AssemblyTitle("Prospector Plus")]
 [assembly:AssemblyCompany("Reaper954")]
-[assembly:MelonInfo(typeof(ProspectorPlus), "Prospector Plus", "4.2.5", "Reaper954")]
+[assembly:MelonInfo(typeof(ProspectorPlus), "Prospector Plus", "4.2.10", "Reaper954")]
 
 public sealed partial class ProspectorPlus : MelonMod
 {
@@ -39,7 +39,6 @@ public sealed partial class ProspectorPlus : MelonMod
     PartInteraction station;
     const string Owner = "prospectorplus.station";
     bool inWorld, open, freeUpgrades;
-    float freeNoticeUntil;
     string PriceModeLabel { get { return freeUpgrades ? "Free upgrades" : "Paid upgrades"; } }
     int iron = -1, glass = -1;
     float refresh;
@@ -154,7 +153,6 @@ public sealed partial class ProspectorPlus : MelonMod
         if (inWorld && k != null && k.f2Key.wasPressedThisFrame && FishNet.InstanceFinder.IsHostStarted)
         {
             freeUpgrades = !freeUpgrades;
-            freeNoticeUntil = Time.unscaledTime + 3f;
             note = "";
             LoggerInstance.Msg("F2 switched Prospector Plus to " + PriceModeLabel.ToLowerInvariant() + ".");
         }

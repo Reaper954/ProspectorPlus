@@ -226,8 +226,7 @@ public sealed partial class ProspectorPlus
     }
     public override void OnGUI()
     {
-        bool showPriceNotice = inWorld && Time.unscaledTime < freeNoticeUntil;
-        if (!open && !showPriceNotice)
+        if (!open)
             return;
         if (label == null)
         {
@@ -252,14 +251,7 @@ public sealed partial class ProspectorPlus
             GUI.matrix = Matrix4x4.TRS(
                 new Vector3((Screen.width - Width * scale) / 2, (Screen.height - Height * scale) / 2, 0),
                 Quaternion.identity, new Vector3(scale, scale, 1));
-            if (open)
-                DrawMenu();
-            else
-            {
-                var notice = new Rect(548, 30, 344, 46);
-                Box(notice, freeUpgrades ? blue : rail, panel);
-                Text(notice, PriceModeLabel + "  /  F2", 20, white, true);
-            }
+            DrawMenu();
         }
         finally
         {

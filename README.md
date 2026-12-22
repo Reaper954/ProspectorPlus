@@ -1,6 +1,6 @@
 # Prospector Plus
 
-**StellarDrive Demo · v4.2.5 · Reaper954**
+**StellarDrive Demo · v4.2.10 · Reaper954**
 
 Build a Mining Upgrade Station and spend iron and glass to improve your handheld laser and carry more ore. Each branch has its own progression. With normal pricing enabled, the first tier in each branch costs 5 iron.
 
@@ -14,7 +14,7 @@ Close the game and move **RichMining.dll** out of the Mods folder before install
 
 1. Back up your world and close the game. The development setup uses StellarDrive Demo 0.8.3, [MelonLoader](https://github.com/LavaGang/MelonLoader/releases) 0.7.3 (Mono) and [SDModKit](https://jollyname.dev/mods/01a21e22-f7f2-76cc-b603-ddc6ad644f28) 1.3.3. Install both dependencies first.
 2. Get **ProspectorPlus.dll** from [Releases](https://github.com/Reaper954/ProspectorPlus/releases). Put it in the game's `Mods` folder beside `SDModKit.dll`. Alternatively, extract **ProspectorPlus.zip** into the game directory. Use one method and keep only one copy of the mod.
-3. Launch the game. Look for **Prospector Plus v4.2.5** in `MelonLoader/Latest.log`. If upgrading from a previous build, replace the old DLL while the game is closed.
+3. Launch the game. Look for **Prospector Plus v4.2.10** in `MelonLoader/Latest.log`. If upgrading from a previous build, replace the old DLL while the game is closed.
 
 Avoid running Krunk's Upgrade Table alongside this mod. Both change mining rewards and laser behavior.
 

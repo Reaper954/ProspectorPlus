@@ -32,7 +32,9 @@ public sealed partial class ProspectorPlus
                 .SetValue(settings, new List<ItemInstance> { new ItemInstance(iron, 10) });
         else
             MelonLogger.Warning("Station uses the research table build cost. Iron settings unavailable.");
-        foreach (var part in obj.GetComponentsInChildren<PartInteraction>(true))
+        // Keep the Research Table's cloned interaction range and native targeting.
+        var interactions = obj.GetComponentsInChildren<PartInteraction>(true);
+        foreach (var part in interactions)
             part.gameObject.AddComponent<MiningStationMarker>();
         try
         {
@@ -42,9 +44,9 @@ public sealed partial class ProspectorPlus
         {
             MelonLogger.Error(ex.ToString());
         }
-        MelonLogger.Msg("Mining station prepared with " +
-                        obj.GetComponentsInChildren<MiningStationMarker>(true).Length +
-                        " interaction points.");
+        MelonLogger.Msg("Mining station prepared with " + interactions.Length + " interaction points.");
+        foreach (var part in interactions)
+            MelonLogger.Msg("Research Table interaction distance: " + part.DetectionDistance + " m");
     }
     static Mesh model;
     static Material surface;
@@ -115,8 +117,8 @@ public sealed partial class ProspectorPlus
                     bounds.Encapsulate(p);
             }
         }
-        if (!started || bounds.size.x <= 0 || bounds.size.z <= 0)
-            throw new Exception("No station footprint");
+        if (!started || bounds.size.x <= 0 || bounds.size.y <= 0 || bounds.size.z <= 0)
+            throw new Exception("No research table bounds");
         if (model == null)
             model = ReadModel();
         if (surface == null)
@@ -141,27 +143,32 @@ public sealed partial class ProspectorPlus
                 mat.SetFloat("_Metallic", 0.04f);
             if (mat.HasProperty("_Cull"))
                 mat.SetFloat("_Cull", 0);
-            if (mat.HasProperty("_EmissionMap"))
+            // The native demolish highlight sets emission to red and clears it back to black.
+            if (mat.HasProperty("_EmissionColor"))
             {
-                mat.SetTexture("_EmissionMap", tex);
-                mat.SetColor("_EmissionColor", Color.white * 0.18f);
+                if (mat.HasProperty("_EmissionMap"))
+                    mat.SetTexture("_EmissionMap", Texture2D.whiteTexture);
+                mat.SetColor("_EmissionColor", Color.black);
                 mat.EnableKeyword("_EMISSION");
             }
             surface = mat;
         }
+        var size = model.bounds.size;
+        // Use the original model proportions at the Research Table height.
+        float scale = bounds.size.y / size.y;
+        if (!(scale > 0f) || float.IsInfinity(scale))
+            throw new Exception("Using native model: invalid console scale");
         var root = new GameObject("Ore analysis console");
         root.transform.SetParent(obj.transform, false);
         root.layer = mount.gameObject.layer;
-        var size = model.bounds.size;
-        float scale = Math.Min(bounds.size.x / size.x, bounds.size.z / size.z);
         root.transform.localScale = Vector3.one * scale;
         root.transform.localPosition =
-            new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) -
+            new Vector3(0f, bounds.min.y, 0f) -
             new Vector3(model.bounds.center.x, model.bounds.min.y, model.bounds.center.z) * scale;
         // Preserve the placement computed in part space, including the base height.
         if (mount != obj.transform)
             root.transform.SetParent(mount, true);
-        if (root.transform.parent != mount || !(scale > 0f) || float.IsInfinity(scale))
+        if (root.transform.parent != mount)
             throw new Exception("Using native model: invalid console transform");
         root.AddComponent<MeshFilter>().sharedMesh = model;
         var renderer = root.AddComponent<MeshRenderer>();
@@ -178,7 +185,10 @@ public sealed partial class ProspectorPlus
             r.enabled = false;
             r.forceRenderingOff = true;
         }
-        MelonLogger.Msg("Console attached to " + mount.name + " at scale " + scale);
+        MelonLogger.Msg("Console attached to " + mount.name + " with a centered " +
+                        (size.x * scale).ToString("F3") + " x " + (size.z * scale).ToString("F3") +
+                        " m footprint and height " + (size.y * scale).ToString("F3") +
+                        " m (Research Table: " + bounds.size.y.ToString("F3") + " m).");
     }
     static byte[] ReadAsset(string name)
     {

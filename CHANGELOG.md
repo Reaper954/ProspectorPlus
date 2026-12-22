@@ -1,3 +1,26 @@
+# Prospector Plus 4.2.10
+
+- Restored the 4.2.7 station size and proportions. The centered placement, native interaction distance and demolish highlight are retained.
+
+# Prospector Plus 4.2.9
+
+- Extended the cabinet to Research Table height while keeping the centered footprint within one floor panel.
+- Enabled the native red demolish highlight on the station material.
+
+# Prospector Plus 4.2.8
+
+- Centered the upgrade station on its placement point and sized it to fit a single floor panel.
+- Kept the Research Table interaction distance and recorded it in the startup log.
+
+# Prospector Plus 4.2.7
+
+- Matched the Research Table height while preserving the station model proportions.
+
+# Prospector Plus 4.2.6
+
+- Increased the station model size by 12%.
+- Removed the F2 pop-up. The pricing mode appears in the station menu.
+
 # Prospector Plus 4.2.5
 
 - Press F2 as host to toggle free upgrades. The station displays the current pricing mode.
